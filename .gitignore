@@ -1,0 +1,30 @@
+# Dependencias y compilados
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+
+# Variables de entorno y secretos (nunca se suben)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# Archivos personales de prueba (fotos, PDFs reales)
+privado/
+
+# Editores y sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Configuración local de Claude
+.claude/settings.local.json
