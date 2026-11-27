@@ -5,6 +5,9 @@ dev-dist/
 coverage/
 *.tsbuildinfo
 
+# Recursos de PDF.js copiados desde node_modules (se regeneran solos)
+public/pdfjs/
+
 # Variables de entorno y secretos (nunca se suben)
 .env
 .env.*
