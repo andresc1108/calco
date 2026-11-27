@@ -1,0 +1,251 @@
+/* Estilos de la página de pruebas (Fase 0). Ya usa la paleta "Marfil y salvia". */
+:root {
+  --fondo: #f7f3ea;
+  --superficie: #fffdf8;
+  --borde: #e6e0d3;
+  --texto: #2b2b28;
+  --texto-suave: #6b6a63;
+  --salvia: #8a9a7b;
+  --salvia-oscuro: #5f6e52;
+  --salvia-claro: #e4e9dd;
+  --peligro: #b5654a;
+  --radio: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+}
+
+.pagina {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 24px) calc(env(safe-area-inset-right) + 16px)
+    calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 16px);
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-weight: 300;
+  font-size: 2.2rem;
+  letter-spacing: 0.08em;
+}
+
+.subtitulo {
+  margin: 4px 0 12px;
+  color: var(--texto-suave);
+  letter-spacing: 0.02em;
+}
+
+.entorno {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 20px;
+  list-style: none;
+  font-size: 0.8rem;
+}
+
+.entorno li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--salvia-claro);
+  color: var(--salvia-oscuro);
+}
+
+.entorno li.entorno--alerta {
+  background: #f3e2db;
+  color: var(--peligro);
+}
+
+.lista {
+  display: grid;
+  gap: 14px;
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(43, 43, 40, 0.04);
+}
+
+.tarjeta--ok {
+  border-color: var(--salvia);
+}
+
+.tarjeta--error {
+  border-color: var(--peligro);
+}
+
+.tarjeta__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tarjeta__numero {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--salvia-claro);
+  color: var(--salvia-oscuro);
+  font-size: 0.85rem;
+  flex: none;
+}
+
+.tarjeta__titulo {
+  flex: 1;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.tarjeta__estado {
+  font-size: 1.2rem;
+  color: var(--texto-suave);
+}
+
+.tarjeta--corriendo .tarjeta__estado {
+  animation: latido 1s ease-in-out infinite;
+}
+
+.tarjeta__descripcion {
+  margin: 8px 0 12px;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.tarjeta__contenido {
+  display: grid;
+  gap: 12px;
+}
+
+.tarjeta__detalle {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: var(--fondo);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.boton {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--salvia-oscuro);
+  border-radius: 12px;
+  background: var(--salvia-oscuro);
+  color: var(--superficie);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s ease;
+}
+
+.boton--suave {
+  background: transparent;
+  color: var(--salvia-oscuro);
+  border-color: var(--borde);
+}
+
+.boton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.boton:active:not(:disabled) {
+  opacity: 0.75;
+}
+
+.video {
+  width: 100%;
+  max-height: 60vh;
+  border-radius: 10px;
+  background: #000;
+  object-fit: contain;
+}
+
+.vista {
+  max-width: 100%;
+  max-height: 50vh;
+  border-radius: 10px;
+  justify-self: start;
+}
+
+.vista--pdf {
+  border: 1px solid var(--borde);
+  background: #fff;
+}
+
+canvas.vista[width='0'],
+canvas.vista:not([width]) {
+  display: none;
+}
+
+.aviso {
+  position: sticky;
+  top: calc(env(safe-area-inset-top) + 8px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 10px 12px 10px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--salvia);
+  border-radius: var(--radio);
+  box-shadow: 0 4px 16px rgba(43, 43, 40, 0.08);
+}
+
+.aviso--suave {
+  position: static;
+  border-color: var(--borde);
+  box-shadow: none;
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+@keyframes latido {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta--corriendo .tarjeta__estado {
+    animation: none;
+  }
+}
